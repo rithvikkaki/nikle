@@ -24,6 +24,7 @@ export function OutfitPanel({ look, onNext }: Props) {
   const pieces = look.productIds.map((id) => findProduct(id)!)
   const stage = useRef<HTMLDivElement>(null)
   const { lines, sizeOf, dispatch } = useShop()
+  const { timing } = useTrip()
   const [actions, onSwap] = useSwapFocus()
 
   const missing = pieces.filter((p) => !lines.some((line) => line.product.id === p.id && line.size === sizeOf(p)))
@@ -60,7 +61,7 @@ export function OutfitPanel({ look, onNext }: Props) {
         <div className="outfit-buy">
           <div>
             <Price price={total} mrp={mrp} />
-            <p>All four pieces</p>
+            <p>{timing.status === 'late' ? 'Arrives after you leave' : 'All four pieces'}</p>
           </div>
           <div className="outfit-actions" ref={actions}>
             <button type="button" className="button button-outline" onClick={onNext}>

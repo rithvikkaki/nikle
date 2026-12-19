@@ -406,10 +406,68 @@
   gap: 10px;
 }
 
+/* One column: the price and the buy button stay in view while the outfit scrolls past. */
+@media (max-width: 899px) {
+  html {
+    scroll-padding-bottom: 150px;
+  }
+
+  .outfit {
+    display: block;
+  }
+
+  /* The bar can only stick inside its parent, so make that parent the whole outfit. */
+  .outfit-details {
+    display: contents;
+  }
+
+  .verdict {
+    margin-top: 16px;
+  }
+
+  .outfit-buy {
+    position: sticky;
+    z-index: 3;
+    bottom: var(--footer);
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 8px var(--gutter) 10px;
+    border-top: 2px solid var(--ink);
+    background: var(--ground);
+  }
+}
+
 @media (max-width: 560px) {
-  .outfit-actions {
-    flex-direction: column-reverse;
+  /* Lets "See all" sit beside Girls and Boys. */
+  .department-picker {
+    display: contents;
+  }
+
+  .outfit-buy {
+    gap: 6px;
+  }
+
+  .outfit-buy > :first-child {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
     width: 100%;
+  }
+
+  .outfit-buy .price b {
+    font-size: 1.5rem;
+  }
+
+  .outfit-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .outfit-actions .button {
+    flex: 1 1 0;
+    padding-inline: 8px;
+    font-size: 0.9375rem;
+    white-space: nowrap;
   }
 }
 

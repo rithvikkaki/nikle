@@ -32,7 +32,7 @@ export function Shop() {
         />
         <div className="hero-choices">
           <DepartmentPicker />
-          <a href="#pieces-title">Pick your own pieces ↓</a>
+          <a href="#pieces-title">See all ↓</a>
         </div>
       </section>
 
