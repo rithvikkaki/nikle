@@ -46,8 +46,9 @@ export const earliestLeave = (now: Date) => nextSlot(addMinutes(now, DELIVERY_MI
 /** A comfortable first guess: about 40 minutes to get ready. */
 export const suggestLeave = (now: Date) => nextSlot(addMinutes(now, DELIVERY_MINUTES + 35))
 
-/** Leaving times to choose from: from half an hour away to eight hours away. */
+/** A full day of leaving times, so a morning shopper can plan tonight: quarter hours first, then half hours. */
 export function leaveSlots(now: Date) {
   const first = nextSlot(addMinutes(now, 30))
-  return Array.from({ length: 31 }, (_, i) => addMinutes(first, i * SLOT_MINUTES))
+  const quarters = Array.from({ length: 96 }, (_, i) => addMinutes(first, i * SLOT_MINUTES))
+  return quarters.filter((slot, i) => i < 16 || slot.getMinutes() % 30 === 0).filter((slot) => slot < addMinutes(now, 24 * 60))
 }

@@ -112,6 +112,14 @@ function Verdict() {
       </div>
     )
   }
+  // Nobody needs to hear that they have 14 hours to dress up.
+  if (timing.minutesToDress > 180) {
+    return (
+      <div className="verdict">
+        <h2>Plenty of time. It can be at your door by {formatTime(timing.arrivesAt)}.</h2>
+      </div>
+    )
+  }
   const time = formatMinutes(timing.minutesToDress)
   return (
     <div className="verdict">

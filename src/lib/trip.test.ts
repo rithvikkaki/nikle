@@ -40,6 +40,13 @@ describe('leaving times', () => {
     expect(slots.every((slot) => slot.getMinutes() % 15 === 0)).toBe(true)
     expect(slots).toContainEqual(suggestLeave(at('18:52')))
   })
+  it('covers a full day, whatever the time is now', () => {
+    for (const time of ['00:57', '10:00', '18:52']) {
+      const hours = new Set(leaveSlots(at(time)).map((slot) => slot.getHours()))
+      expect(hours.size).toBe(24)
+    }
+    expect(leaveSlots(at('10:00'))).toContainEqual(at('20:30'))
+  })
 })
 
 it('writes minutes the way people say them', () => {

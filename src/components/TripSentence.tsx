@@ -9,8 +9,12 @@ import type { PlanId } from '../types'
 export function TripSentence() {
   const { plan, department, leaveAt, now, update } = useTrip()
   const slots = leaveSlots(now)
-  // A time picked earlier can fall off the start of the list. Keep it selectable.
-  if (!slots.some((slot) => slot.getTime() === leaveAt.getTime())) slots.unshift(leaveAt)
+  // A time picked earlier may no longer be one of the slots. Keep it selectable.
+  if (!slots.some((slot) => slot.getTime() === leaveAt.getTime())) {
+    slots.push(leaveAt)
+    slots.sort((a, b) => a.getTime() - b.getTime())
+  }
+  const dayLabel = (slot: Date) => (slot.getDate() === now.getDate() ? '' : ' tomorrow')
 
   return (
     <h1 className="sentence">
@@ -31,7 +35,7 @@ export function TripSentence() {
           text={formatTime(leaveAt)}
           value={leaveAt.toISOString()}
           onChange={(iso) => update({ leaveAt: iso })}
-          options={slots.map((slot) => [slot.toISOString(), formatTime(slot)])}
+          options={slots.map((slot) => [slot.toISOString(), formatTime(slot) + dayLabel(slot)])}
         />
       </span>
     </h1>
