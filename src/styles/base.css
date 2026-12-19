@@ -6,7 +6,6 @@
   --good: #0a6b3d;
   --bad: #a3122f;
   --plan: #ff7f93;
-  --ground: var(--plan);
   --footer: 34px;
   --gutter: clamp(16px, 4.2vw, 60px);
   --spring: cubic-bezier(0.2, 1.3, 0.4, 1);
@@ -126,6 +125,7 @@ main:focus,
 
 /* Each screen has its own colour. The shop and bag follow the plan. */
 .app {
+  --ground: var(--plan);
   min-height: 100dvh;
   padding-bottom: calc(var(--footer) + 48px);
   background: var(--ground);

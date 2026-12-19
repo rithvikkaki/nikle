@@ -170,7 +170,7 @@
 .stage {
   position: relative;
   width: 100%;
-  max-width: 640px;
+  max-width: 460px;
   aspect-ratio: 1 / 1.02;
   margin-inline: auto;
 }
