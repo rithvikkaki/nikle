@@ -1,4 +1,4 @@
-export type Department = 'Women' | 'Men'
+export type Department = 'Women' | 'Men' | 'Girls' | 'Boys'
 
 export type Category = 'Dresses' | 'Shirts' | 'Shoes' | 'Bags' | 'Jewellery' | 'Watches' | 'Sunglasses'
 
@@ -17,11 +17,21 @@ export interface Product {
   sizes: string[]
 }
 
-export type PlanId = 'date-night' | 'house-party' | 'brunch' | 'office-party' | 'concert'
+export type PlanId = 
+  | 'date-night'
+  | 'house-party'
+  | 'brunch'
+  | 'office-party'
+  | 'concert'
+  | 'movie'
+  | 'family-dinner'
+  | 'weekend-trip'
+  | 'birthday'
+  | 'picnic'
 
 export interface Plan {
   id: PlanId
-  /** Finishes the sentence "I'm going to ...". */
+  /** Finishes the sentence "I'm going to ...", or "We're going to ..." for kids. */
   label: string
   colour: string
 }

@@ -4,13 +4,18 @@ const CLOTHES = ['XS', 'S', 'M', 'L', 'XL']
 const SHIRTS = ['S', 'M', 'L', 'XL', 'XXL']
 const WOMENS_SHOES = ['36', '37', '38', '39', '40']
 const MENS_SHOES = ['7', '8', '9', '10', '11']
+const KIDS_CLOTHES = ['2-3Y', '4-5Y', '6-7Y', '8-9Y', '10-11Y']
+const KIDS_SHOES = ['26', '28', '30', '32', '34']
 const ONE_SIZE = ['One size']
 
 const women: Department[] = ['Women']
 const men: Department[] = ['Men']
 const both: Department[] = ['Women', 'Men']
+const girls: Department[] = ['Girls']
+const boys: Department[] = ['Boys']
+const kids: Department[] = ['Girls', 'Boys']
 
-/** Photos are DummyJSON sample images. Brands and prices are made up. */
+/** Photos are DummyJSON sample images, some recoloured. Brands and prices are made up. */
 export const products: Product[] = [
   { id: 'black-gown', name: 'Black corset gown', brand: 'Saanjh', category: 'Dresses', departments: women, alt: 'Strapless black gown with a laced corset top', price: 2499, mrp: 3999, sizes: CLOTHES },
   { id: 'floral-shirt', name: 'Blue floral shirt', brand: 'Local Train', category: 'Shirts', departments: men, alt: 'Short-sleeved blue shirt printed with white flowers', price: 899, mrp: 1599, sizes: SHIRTS },
@@ -25,7 +30,6 @@ export const products: Product[] = [
   { id: 'polka-dress', name: 'White polka dress', brand: 'Meetha', category: 'Dresses', departments: women, alt: 'Strapless white dress with small dots and a side bow', price: 1599, mrp: 2499, sizes: CLOTHES },
   { id: 'black-pumps', name: 'Black pointed pumps', brand: 'Tip Tap', category: 'Shoes', departments: women, alt: 'Pair of glossy black pointed heels', price: 1199, mrp: 1999, sizes: WOMENS_SHOES },
   { id: 'brown-watch', name: 'Brown strap watch', brand: 'Paanch Baje', category: 'Watches', departments: men, alt: 'Round gold watch with a brown leather strap', price: 1499, mrp: 2499, sizes: ONE_SIZE },
-  { id: 'tartan-dress', name: 'Tartan bow dress', brand: 'Meetha', category: 'Dresses', departments: women, alt: 'Black and white tartan dress with a wide black bow', price: 1499, mrp: 2399, sizes: CLOTHES },
   { id: 'black-bag', name: 'Black top-handle bag', brand: 'Jhola & Co', category: 'Bags', departments: women, alt: 'Structured black handbag with a top handle', price: 1499, mrp: 2499, sizes: ONE_SIZE },
   { id: 'teal-check-shirt', name: 'Teal check shirt', brand: 'Local Train', category: 'Shirts', departments: men, alt: 'Teal, white and brown checked shirt', price: 949, mrp: 1699, sizes: SHIRTS },
   { id: 'check-hoops', name: 'Chequered hoops', brand: 'Chhoti Baat', category: 'Jewellery', departments: women, alt: 'Large round earring with a green and white check', price: 299, mrp: 599, sizes: ONE_SIZE },
@@ -44,6 +48,22 @@ export const products: Product[] = [
   { id: 'green-aviators', name: 'Green aviators', brand: 'Chhoti Baat', category: 'Sunglasses', departments: both, alt: 'Black aviator frames with green lenses', price: 549, mrp: 949, sizes: ONE_SIZE },
   { id: 'palm-dress', name: 'Palm print maxi', brand: 'Meetha', category: 'Dresses', departments: women, alt: 'Long white off-shoulder dress with black palm leaves', price: 1899, mrp: 2999, sizes: CLOTHES },
   { id: 'leaf-earrings', name: 'Mustard leaf earrings', brand: 'Chhoti Baat', category: 'Jewellery', departments: women, alt: 'Mustard earring shaped like a palm leaf', price: 249, mrp: 499, sizes: ONE_SIZE },
+  { id: 'dot-frock', name: 'Blue dot frock', brand: 'Chhota Packet', category: 'Dresses', departments: girls, alt: 'White frock with big and small blue dots', price: 899, mrp: 1499, sizes: KIDS_CLOTHES },
+  { id: 'green-leaf-shirt', name: 'Green leaf shirt', brand: 'Chhota Packet', category: 'Shirts', departments: boys, alt: 'Short-sleeved green shirt printed with leaves and flowers', price: 599, mrp: 999, sizes: KIDS_CLOTHES },
+  { id: 'tartan-dress', name: 'Tartan bow frock', brand: 'Chhota Packet', category: 'Dresses', departments: girls, alt: 'Black and white tartan frock with a wide black bow', price: 1099, mrp: 1799, sizes: KIDS_CLOTHES },
+  { id: 'blue-buffalo-shirt', name: 'Blue check shirt', brand: 'Chhota Packet', category: 'Shirts', departments: boys, alt: 'Bright blue and black checked shirt with long sleeves', price: 649, mrp: 1099, sizes: KIDS_CLOTHES },
+  { id: 'pink-sneakers', name: 'White and pink sneakers', brand: 'Tip Tap', category: 'Shoes', departments: girls, alt: 'White sneakers with pink soles', price: 999, mrp: 1699, sizes: KIDS_SHOES },
+  { id: 'blue-sneakers', name: 'White and blue sneakers', brand: 'Tip Tap', category: 'Shoes', departments: boys, alt: 'White sneakers with blue soles', price: 999, mrp: 1699, sizes: KIDS_SHOES },
+  { id: 'pink-dot-frock', name: 'Pink dot frock', brand: 'Chhota Packet', category: 'Dresses', departments: girls, alt: 'White frock with big and small pink dots', price: 899, mrp: 1499, sizes: KIDS_CLOTHES },
+  { id: 'orange-leaf-shirt', name: 'Orange leaf shirt', brand: 'Chhota Packet', category: 'Shirts', departments: boys, alt: 'Short-sleeved orange and brown shirt printed with flowers', price: 599, mrp: 999, sizes: KIDS_CLOTHES },
+  { id: 'candy-runners', name: 'Candy runners', brand: 'Tip Tap', category: 'Shoes', departments: girls, alt: 'Running shoes with pink and mint panels', price: 1099, mrp: 1899, sizes: KIDS_SHOES },
+  { id: 'orange-runners', name: 'Orange and teal runners', brand: 'Tip Tap', category: 'Shoes', departments: boys, alt: 'Running shoes with orange and teal panels', price: 1099, mrp: 1899, sizes: KIDS_SHOES },
+  { id: 'pink-backpack', name: 'Pink mini backpack', brand: 'Jhola & Co', category: 'Bags', departments: girls, alt: 'Small pink backpack with a flap', price: 699, mrp: 1199, sizes: ONE_SIZE },
+  { id: 'blue-backpack', name: 'Blue mini backpack', brand: 'Jhola & Co', category: 'Bags', departments: kids, alt: 'Small blue backpack with a flap', price: 699, mrp: 1199, sizes: ONE_SIZE },
+  { id: 'rose-tartan-dress', name: 'Rose tartan frock', brand: 'Chhota Packet', category: 'Dresses', departments: girls, alt: 'Pink and black tartan frock with a wide black bow', price: 1099, mrp: 1799, sizes: KIDS_CLOTHES },
+  { id: 'autumn-check-shirt', name: 'Autumn check shirt', brand: 'Chhota Packet', category: 'Shirts', departments: boys, alt: 'Brown, orange and white checked shirt', price: 649, mrp: 1099, sizes: KIDS_CLOTHES },
+  { id: 'blue-aviators', name: 'Blue lens sunglasses', brand: 'Chhoti Baat', category: 'Sunglasses', departments: kids, alt: 'Black aviator frames with blue lenses', price: 349, mrp: 599, sizes: ONE_SIZE },
+  { id: 'pink-hoops', name: 'Pink check hoops', brand: 'Chhoti Baat', category: 'Jewellery', departments: girls, alt: 'Round earring with a pink and white check', price: 199, mrp: 399, sizes: ONE_SIZE },
 ]
 
 export const categories: Category[] = ['Dresses', 'Shirts', 'Shoes', 'Bags', 'Jewellery', 'Watches', 'Sunglasses']
@@ -53,5 +73,14 @@ export const findProduct = (id: string) => byId.get(id)
 
 export const photo = (id: string, angle: 1 | 2 = 1) => `/products/${id}${angle === 2 ? '-2' : ''}.webp`
 
-/** The middle size: the likeliest fit until the shopper picks their own. */
-export const defaultSize = (product: Product) => product.sizes[Math.floor(product.sizes.length / 2)]!
+/** The shopper's own sizes, one for each size range they have used. */
+export type MySizes = Record<string, string>
+
+/** Products that share a size range, such as all women's shoes, share one remembered size. */
+export const sizeRange = (product: Product) => product.sizes.join()
+
+/** The size the shopper picked before, or the middle one until they pick. */
+export function sizeFor(product: Product, mySizes: MySizes) {
+  const mine = mySizes[sizeRange(product)]
+  return mine && product.sizes.includes(mine) ? mine : product.sizes[Math.floor(product.sizes.length / 2)]!
+}

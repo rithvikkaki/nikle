@@ -1,12 +1,13 @@
-import { plans } from '../data/looks'
+import { plansFor } from '../data/looks'
 import { formatTime } from '../lib/dates'
 import { leaveSlots } from '../lib/trip'
+import { isForKids } from './DepartmentPicker'
 import { useTrip } from '../state/TripContext'
 import type { PlanId } from '../types'
 
 /** The shop's first filter, written as a sentence with two choices in it. */
 export function TripSentence() {
-  const { plan, leaveAt, now, update } = useTrip()
+  const { plan, department, leaveAt, now, update } = useTrip()
   const slots = leaveSlots(now)
   // A time picked earlier can fall off the start of the list. Keep it selectable.
   if (!slots.some((slot) => slot.getTime() === leaveAt.getTime())) slots.unshift(leaveAt)
@@ -14,13 +15,13 @@ export function TripSentence() {
   return (
     <h1 className="sentence">
       <span>
-        I'm going to{' '}
+        {isForKids(department) ? "We're" : "I'm"} going to{' '}
         <InlineSelect
           label="Where are you going?"
           text={plan.label}
           value={plan.id}
           onChange={(id) => update({ planId: id as PlanId })}
-          options={plans.map(({ id, label }) => [id, label])}
+          options={plansFor(department).map(({ id, label }) => [id, label])}
         />
       </span>{' '}
       <span>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { looks, looksFor, plans } from '../data/looks'
+import { looks, looksFor, plans, plansFor } from '../data/looks'
 import { categories, findProduct, products } from '../data/products'
 import { browse, type Filters } from './browse'
 
@@ -33,13 +33,20 @@ describe('browse', () => {
 
 describe('catalogue', () => {
   it('has outfits for every plan, made of pieces that exist and suit the department', () => {
-    for (const plan of plans) {
-      expect(looksFor(plan.id, 'Women').length).toBeGreaterThan(0)
-      expect(looksFor(plan.id, 'Men').length).toBeGreaterThan(0)
+    expect(plans.every((plan) => looks.some((look) => look.plan === plan.id))).toBe(true)
+    for (const department of ['Women', 'Men', 'Girls', 'Boys'] as const) {
+      expect(plansFor(department).length).toBeGreaterThanOrEqual(5)
+      for (const plan of plansFor(department)) expect(looksFor(plan.id, department).length).toBeGreaterThan(1)
     }
+    expect(new Set(looks.map((look) => look.id)).size).toBe(looks.length)
     for (const look of looks) {
       for (const id of look.productIds) expect(findProduct(id)?.departments).toContain(look.department)
     }
+  })
+  it('never offers a child a grown-up plan', () => {
+    const ids = plansFor('Girls').map((plan) => plan.id)
+    expect(ids).not.toContain('date-night')
+    expect(ids).toContain('birthday')
   })
   it('has at least 12 products, each cheaper than its MRP', () => {
     expect(products.length).toBeGreaterThanOrEqual(12)
