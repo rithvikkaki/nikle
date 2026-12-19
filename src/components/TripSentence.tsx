@@ -1,0 +1,62 @@
+import { plans } from '../data/looks'
+import { formatTime } from '../lib/dates'
+import { leaveSlots } from '../lib/trip'
+import { useTrip } from '../state/TripContext'
+import type { PlanId } from '../types'
+
+/** The shop's first filter, written as a sentence with two choices in it. */
+export function TripSentence() {
+  const { plan, leaveAt, now, update } = useTrip()
+  const slots = leaveSlots(now)
+  // A time picked earlier can fall off the start of the list. Keep it selectable.
+  if (!slots.some((slot) => slot.getTime() === leaveAt.getTime())) slots.unshift(leaveAt)
+
+  return (
+    <h1 className="sentence">
+      <span>
+        I'm going to{' '}
+        <InlineSelect
+          label="Where are you going?"
+          text={plan.label}
+          value={plan.id}
+          onChange={(id) => update({ planId: id as PlanId })}
+          options={plans.map(({ id, label }) => [id, label])}
+        />
+      </span>{' '}
+      <span>
+        and leaving at{' '}
+        <InlineSelect
+          label="When are you leaving?"
+          text={formatTime(leaveAt)}
+          value={leaveAt.toISOString()}
+          onChange={(iso) => update({ leaveAt: iso })}
+          options={slots.map((slot) => [slot.toISOString(), formatTime(slot)])}
+        />
+      </span>
+    </h1>
+  )
+}
+
+interface InlineSelectProps {
+  label: string
+  text: string
+  value: string
+  options: [value: string, text: string][]
+  onChange: (value: string) => void
+}
+
+/** A real <select> laid invisibly over the styled text, so phones and keyboards work as usual. */
+function InlineSelect({ label, text, value, options, onChange }: InlineSelectProps) {
+  return (
+    <span className="inline-select">
+      <span aria-hidden="true">{text}</span>
+      <select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)}>
+        {options.map(([optionValue, optionText]) => (
+          <option key={optionValue} value={optionValue}>
+            {optionText}
+          </option>
+        ))}
+      </select>
+    </span>
+  )
+}

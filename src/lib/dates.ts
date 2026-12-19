@@ -5,9 +5,12 @@ export const addMinutes = (date: Date, minutes: number) => new Date(date.getTime
 export const formatDay = (date: Date) =>
   date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 
-/** 8:30 pm */
+/** 8:30 pm, with a space that never breaks across two lines. */
 export const formatTime = (date: Date) =>
-  date.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase()
+  date
+    .toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true })
+    .toLowerCase()
+    .replace(/\s/, '\u00a0')
 
 export const formatDateTime = (date: Date) => `${formatDay(date)}, ${formatTime(date)}`
 
