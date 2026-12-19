@@ -119,16 +119,34 @@
   font-stretch: 85%;
 }
 
+.hero-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  margin-top: 12px;
+}
+
+.hero-choices a {
+  line-height: 44px;
+}
+
+.department-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .departments {
   display: inline-flex;
-  margin-top: 12px;
   border: 2px solid var(--ink);
   border-radius: 24px;
 }
 
 .departments span {
   display: block;
-  min-width: 92px;
+  min-width: 76px;
+  padding-inline: 12px;
   border-radius: 22px;
   font-weight: 700;
   line-height: 44px;
@@ -226,9 +244,32 @@
 
 .piece-sunglasses {
   top: 6%;
-  left: 0;
-  width: 26%;
+  left: -2%;
+  width: 22%;
   height: 18%;
+}
+
+.stage-boys .piece-sunglasses {
+  top: 0;
+  right: 2%;
+  left: auto;
+  width: 34%;
+}
+
+.stage-boys .piece-bags {
+  top: 22%;
+  right: 4%;
+}
+
+.stage-girls .piece-dresses {
+  left: 10%;
+  width: 58%;
+  height: 88%;
+}
+
+.stage-girls .piece-jewellery {
+  width: 14%;
+  height: 20%;
 }
 
 .stage-men .piece-watches {
@@ -369,6 +410,7 @@
 }
 
 .pieces h2 {
+  scroll-margin-top: 80px;
   font-size: clamp(1.75rem, 3vw, 2.5rem);
 }
 
@@ -496,10 +538,45 @@
   }
 }
 
+.heart {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  background: none;
+}
+
+.heart svg {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+  transition: transform 0.2s var(--spring);
+}
+
+.heart[aria-pressed='true'] svg {
+  fill: #e0244a;
+  transform: scale(1.15);
+}
+
 .card-brand {
   margin-top: 6px;
   color: var(--ink-soft);
   font-size: 0.9375rem;
+}
+
+.card .sizes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: 100%;
+}
+
+.card .sizes span {
+  min-width: 0;
+  padding: 0;
+  font-size: 0.8125rem;
 }
 
 /* Two cards a row on a phone leaves room for smaller size buttons, still 40px or more. */
@@ -509,14 +586,11 @@
   }
 
   .card .sizes {
-    display: grid;
     grid-template-columns: repeat(3, 1fr);
-    width: 100%;
   }
 
-  .card .sizes span {
-    min-width: 0;
-    padding: 0;
+  .filters > input {
+    flex-basis: 100%;
   }
 }
 
@@ -554,6 +628,15 @@
   .hero .timeline {
     grid-column: 1 / -1;
     grid-row: 2;
+  }
+
+  .hero-choices {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .department-picker {
+    justify-content: flex-end;
   }
 
   .timeline li {
@@ -622,6 +705,7 @@
     min-width: 36px;
     height: 44px;
     padding-inline: 4px;
+    font-size: 0.875rem;
   }
 
   .outfit-pieces li > :last-child {

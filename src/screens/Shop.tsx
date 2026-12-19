@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { DepartmentPicker } from '../components/DepartmentPicker'
 import { OutfitPanel } from '../components/OutfitPanel'
 import { ProductCard } from '../components/ProductCard'
 import { Timeline } from '../components/Timeline'
@@ -8,13 +9,12 @@ import { looksFor } from '../data/looks'
 import { categories, products } from '../data/products'
 import { useCatalogue } from '../data/useCatalogue'
 import { browse, isSortKey, sortOptions } from '../lib/browse'
+import { useShop } from '../state/ShopContext'
 import { useTrip } from '../state/TripContext'
-import type { Category, Department } from '../types'
-
-const departments: Department[] = ['Women', 'Men']
+import type { Category } from '../types'
 
 export function Shop() {
-  const { plan, department, now, leaveAt, timing, update } = useTrip()
+  const { plan, department, now, leaveAt, timing } = useTrip()
   const [lookNumber, setLookNumber] = useState(0)
   const looks = looksFor(plan.id, department)
   const look = looks[lookNumber % looks.length]!
@@ -30,23 +30,13 @@ export function Shop() {
             { at: leaveAt, label: 'out the door' },
           ]}
         />
-        <fieldset className="departments">
-          <legend className="sr-only">Show outfits for</legend>
-          {departments.map((option) => (
-            <label key={option}>
-              <input
-                type="radio"
-                name="department"
-                checked={option === department}
-                onChange={() => update({ department: option })}
-              />
-              <span>{option}</span>
-            </label>
-          ))}
-        </fieldset>
+        <div className="hero-choices">
+          <DepartmentPicker />
+          <a href="#pieces-title">Pick your own pieces ↓</a>
+        </div>
       </section>
 
-      {/* The key gives each look fresh sizes and replays the entrance. */}
+      {/* The key replays the entrance for each new look. */}
       <OutfitPanel key={look.id} look={look} onNext={() => setLookNumber(lookNumber + 1)} />
 
       <PieceList suggestedIds={new Set(looks.flatMap((l) => l.productIds))} />
@@ -57,6 +47,7 @@ export function Shop() {
 /** Every product, with search, filter and sort kept in the address bar so they survive a refresh. */
 function PieceList({ suggestedIds }: { suggestedIds: Set<string> }) {
   const { department } = useTrip()
+  const { saved } = useShop()
   const catalogue = useCatalogue()
   const [params, setParams] = useSearchParams()
 
@@ -77,7 +68,9 @@ function PieceList({ suggestedIds }: { suggestedIds: Set<string> }) {
   }
 
   const inDepartment = categories.filter((c) => products.some((p) => p.category === c && p.departments.includes(department)))
-  const results = catalogue && browse(catalogue, { department, category, search, sort, suggestedIds })
+  const onlySaved = params.has('saved')
+  const shown = onlySaved ? catalogue?.filter((p) => saved.includes(p.id)) : catalogue
+  const results = shown && browse(shown, { department, category, search, sort, suggestedIds })
 
   return (
     <section className="pieces" aria-labelledby="pieces-title">
@@ -89,6 +82,9 @@ function PieceList({ suggestedIds }: { suggestedIds: Set<string> }) {
               {option ?? 'Everything'}
             </button>
           ))}
+          <button type="button" aria-pressed={onlySaved} onClick={() => setParam('saved', onlySaved ? '' : '1')}>
+            ♥ Saved
+          </button>
         </div>
         <input
           type="search"
@@ -132,10 +128,18 @@ function PieceList({ suggestedIds }: { suggestedIds: Set<string> }) {
       {results?.length === 0 && (
         <div className="no-results">
           <p>
-            <b>Nothing matches that.</b> Try a shorter word or a different category.
+            {onlySaved ? (
+              <>
+                <b>Nothing saved here yet.</b> Tap the heart on anything you like.
+              </>
+            ) : (
+              <>
+                <b>Nothing matches that.</b> Try a shorter word or a different category.
+              </>
+            )}
           </p>
           <button type="button" className="button" onClick={() => setParams({}, { replace: true })}>
-            Clear search and filters
+            {onlySaved ? 'Show everything' : 'Clear search and filters'}
           </button>
         </div>
       )}

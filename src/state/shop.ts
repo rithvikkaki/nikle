@@ -1,11 +1,14 @@
 import { findCoupon } from '../data/coupons'
-import { findProduct } from '../data/products'
+import { findProduct, sizeRange, type MySizes } from '../data/products'
 import { MAX_QTY } from '../lib/pricing'
-import type { BagItem, BagLine } from '../types'
+import type { BagItem, BagLine, Product } from '../types'
 
 export interface ShopState {
   items: BagItem[]
   couponCode: string | null
+  /** Product ids on the wishlist. */
+  saved: string[]
+  mySizes: MySizes
 }
 
 /** Which row of the bag: the same product in two sizes is two rows. */
@@ -20,9 +23,11 @@ export type ShopAction =
   | { type: 'applyCoupon'; code: string }
   | { type: 'removeCoupon' }
   | { type: 'replace'; state: ShopState }
+  | { type: 'toggleSaved'; productId: string }
+  | { type: 'chooseSize'; product: Product; size: string }
   | { type: 'clear' }
 
-export const emptyShop: ShopState = { items: [], couponCode: null }
+export const emptyShop: ShopState = { items: [], couponCode: null, saved: [], mySizes: {} }
 
 const clampQty = (qty: number) => Math.min(Math.max(qty, 1), MAX_QTY)
 
@@ -81,8 +86,18 @@ export function shopReducer(state: ShopState, action: ShopAction): ShopState {
       return { ...state, couponCode: null }
     case 'replace':
       return action.state
+    case 'toggleSaved': {
+      const isSaved = state.saved.includes(action.productId)
+      return {
+        ...state,
+        saved: isSaved ? state.saved.filter((id) => id !== action.productId) : [...state.saved, action.productId],
+      }
+    }
+    case 'chooseSize':
+      return { ...state, mySizes: { ...state.mySizes, [sizeRange(action.product)]: action.size } }
     case 'clear':
-      return emptyShop
+      // The order is done, but the wishlist and sizes are still the shopper's.
+      return { ...state, items: [], couponCode: null }
   }
 }
 
@@ -97,12 +112,15 @@ export function getLines(items: BagItem[]): BagLine[] {
 /** Saved data can be old or edited by hand, so keep only what still makes sense. */
 export function readSavedShop(saved: unknown): ShopState {
   if (typeof saved !== 'object' || saved === null) return emptyShop
-  const { items, couponCode } = saved as Partial<ShopState>
+  const { items, couponCode, saved: savedIds, mySizes } = saved as Partial<ShopState>
   const valid = (Array.isArray(items) ? items : []).filter(
     (item) => item && Number.isInteger(item.qty) && item.qty > 0 && getLines([item]).length === 1,
   )
   return {
     items: valid.map(({ productId, size, qty }) => ({ productId, size, qty: clampQty(qty) })),
     couponCode: findCoupon(couponCode ?? null)?.code ?? null,
+    saved: (Array.isArray(savedIds) ? savedIds : []).filter((id) => findProduct(id)),
+    // sizeFor() ignores any size that a product doesn't have, so there is nothing more to check.
+    mySizes: typeof mySizes === 'object' && mySizes !== null ? mySizes : {},
   }
 }

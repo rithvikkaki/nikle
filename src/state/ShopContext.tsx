@@ -1,8 +1,9 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, type Dispatch, type ReactNode } from 'react'
 import { findCoupon } from '../data/coupons'
+import { sizeFor } from '../data/products'
 import { getTotals } from '../lib/pricing'
 import { load, save } from '../lib/storage'
-import type { BagLine, Coupon, Totals } from '../types'
+import type { BagLine, Coupon, Product, Totals } from '../types'
 import { getLines, readSavedShop, shopReducer, type ShopAction } from './shop'
 
 const KEY = 'nikle.shop'
@@ -11,6 +12,8 @@ interface Shop {
   lines: BagLine[]
   coupon: Coupon | null
   totals: Totals
+  saved: string[]
+  sizeOf: (product: Product) => string
   dispatch: Dispatch<ShopAction>
 }
 
@@ -34,7 +37,14 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   const shop = useMemo(() => {
     const lines = getLines(state.items)
     const coupon = findCoupon(state.couponCode)
-    return { lines, coupon, totals: getTotals(lines, coupon), dispatch }
+    return {
+      lines,
+      coupon,
+      totals: getTotals(lines, coupon),
+      saved: state.saved,
+      sizeOf: (product: Product) => sizeFor(product, state.mySizes),
+      dispatch,
+    }
   }, [state])
 
   return <ShopContext value={shop}>{children}</ShopContext>

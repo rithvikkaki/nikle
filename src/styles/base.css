@@ -280,6 +280,10 @@ main:focus,
   color: var(--ink-soft);
 }
 
+.price .off {
+  white-space: nowrap;
+}
+
 .off,
 .saving {
   color: var(--good);

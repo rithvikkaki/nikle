@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { findProduct, sizeFor } from '../data/products'
 import { emptyShop, readSavedShop, shopReducer, type ShopAction } from './shop'
 
 const run = (...actions: ShopAction[]) => actions.reduce(shopReducer, emptyShop)
@@ -36,6 +37,23 @@ describe('bag', () => {
   })
 })
 
+describe('my size', () => {
+  it('follows to every piece in the same size range, and no other', () => {
+    const { mySizes } = run({ type: 'chooseSize', product: findProduct('black-gown')!, size: 'S' })
+    expect(sizeFor(findProduct('red-gown')!, mySizes)).toBe('S')
+    expect(sizeFor(findProduct('gold-heels')!, mySizes)).toBe('38')
+  })
+})
+
+describe('wishlist', () => {
+  it('toggles, and outlives the order', () => {
+    const heart: ShopAction = { type: 'toggleSaved', productId: 'black-gown' }
+    expect(run(heart).saved).toEqual(['black-gown'])
+    expect(run(heart, heart).saved).toEqual([])
+    expect(run(heart, { type: 'clear' }).saved).toEqual(['black-gown'])
+  })
+})
+
 describe('saved bag', () => {
   it('survives junk', () => {
     expect(readSavedShop(null)).toEqual(emptyShop)
@@ -46,6 +64,8 @@ describe('saved bag', () => {
     expect(readSavedShop({ items: [{ ...gown, qty: 50 }], couponCode: 'TONIGHT10' })).toEqual({
       items: [{ ...gown, qty: 10 }],
       couponCode: 'TONIGHT10',
+      saved: [],
+      mySizes: {},
     })
   })
 })

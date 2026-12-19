@@ -235,6 +235,10 @@
   max-height: 100%;
 }
 
+.success-top .button-row {
+  margin-bottom: 16px;
+}
+
 .success-details .breakdown dd {
   max-width: 24ch;
   font-weight: 600;

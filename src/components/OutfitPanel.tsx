@@ -1,6 +1,6 @@
-import { useRef, useState, type CSSProperties } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { defaultSize, findProduct, photo } from '../data/products'
+import { findProduct, photo } from '../data/products'
 import { formatMinutes, formatTime } from '../lib/dates'
 import { flyToBag } from '../lib/flyToBag'
 import { formatINR } from '../lib/money'
@@ -21,12 +21,10 @@ interface Props {
 /** One complete outfit: the picture on one side, its pieces and prices on the other. */
 export function OutfitPanel({ look, onNext }: Props) {
   const pieces = look.productIds.map((id) => findProduct(id)!)
-  const [sizes, setSizes] = useState(() => Object.fromEntries(pieces.map((p) => [p.id, defaultSize(p)])))
   const stage = useRef<HTMLDivElement>(null)
-  const { lines, dispatch } = useShop()
+  const { lines, sizeOf, dispatch } = useShop()
   const [actions, onSwap] = useSwapFocus()
 
-  const sizeOf = (product: Product) => sizes[product.id]!
   const missing = pieces.filter((p) => !lines.some((line) => line.product.id === p.id && line.size === sizeOf(p)))
   const total = pieces.reduce((sum, p) => sum + p.price, 0)
   const mrp = pieces.reduce((sum, p) => sum + p.mrp, 0)
@@ -55,12 +53,7 @@ export function OutfitPanel({ look, onNext }: Props) {
         <Verdict />
         <ul className="outfit-pieces">
           {pieces.map((product) => (
-            <OutfitPiece
-              key={product.id}
-              product={product}
-              size={sizeOf(product)}
-              onSize={(size) => setSizes((current) => ({ ...current, [product.id]: size }))}
-            />
+            <OutfitPiece key={product.id} product={product} size={sizeOf(product)} />
           ))}
         </ul>
         <div className="outfit-buy">
@@ -90,7 +83,7 @@ export function OutfitPanel({ look, onNext }: Props) {
   )
 }
 
-function OutfitPiece({ product, size, onSize }: { product: Product; size: string; onSize: (size: string) => void }) {
+function OutfitPiece({ product, size }: { product: Product; size: string }) {
   const image = useRef<HTMLImageElement>(null)
   return (
     <li>
@@ -99,7 +92,7 @@ function OutfitPiece({ product, size, onSize }: { product: Product; size: string
         <h3>{product.name}</h3>
         <Price price={product.price} mrp={product.mrp} showPercent />
       </div>
-      <SizePicker product={product} value={size} onChange={onSize} />
+      <SizePicker product={product} />
       <AddControl product={product} size={size} image={image} />
     </li>
   )
