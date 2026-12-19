@@ -6,10 +6,10 @@ export const plans: [Plan, ...Plan[]] = [
   { id: 'brunch', label: 'brunch', colour: '#ffb15c' },
   { id: 'office-party', label: 'an office party', colour: '#8cc6ff' },
   { id: 'concert', label: 'a concert', colour: '#c8a8ff' },
+  { id: 'birthday', label: 'a birthday party', colour: '#86d0ff' },
   { id: 'movie', label: 'a movie', colour: '#f5a884' },
   { id: 'family-dinner', label: 'a family dinner', colour: '#e9a3e0' },
   { id: 'weekend-trip', label: 'a weekend trip', colour: '#6bd3cc' },
-  { id: 'birthday', label: 'a birthday party', colour: '#86d0ff' },
   { id: 'picnic', label: 'a school picnic', colour: '#a9dd6a' },
 ]
 
