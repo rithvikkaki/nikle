@@ -4,7 +4,7 @@
 
 Built for the Quickeee engineering assignment by Rithvik Kaki.
 
-**Live: LIVE_URL**
+**Live: https://nikle.vercel.app**
 
 You tell it where you are going and when you leave. It puts a complete outfit together and shows, on a timeline, whether a 60-minute delivery gets to your door with time left to dress.
 
