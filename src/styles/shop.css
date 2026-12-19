@@ -472,6 +472,8 @@
 }
 
 .pieces {
+  /* Tall enough that a short list of results doesn't make the page slide. */
+  min-height: 100vh;
   padding: 56px var(--gutter) 0;
 }
 

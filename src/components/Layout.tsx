@@ -11,16 +11,15 @@ export function Layout() {
   const { totals } = useShop()
   const { colour } = useTrip()
   const main = useRef<HTMLElement>(null)
-  const isFirstScreen = useRef(true)
+  const lastPath = useRef(pathname)
   const screen = pathname.split('/')[1] || 'shop'
 
   // A page change without a page load: tell the tab, the keyboard and the screen reader about it.
   useEffect(() => {
     document.title = `${titles[screen] ?? 'Not found'} | nikle?`
-    if (isFirstScreen.current) {
-      isFirstScreen.current = false
-      return
-    }
+    // Filters and sorting change the address too, but the shopper is still on the same screen.
+    if (lastPath.current === pathname) return
+    lastPath.current = pathname
     main.current?.focus({ preventScroll: true })
     // Going back keeps the old scroll position. Going forward starts at the top.
     if (navigationType !== 'POP') window.scrollTo(0, 0)
