@@ -6,7 +6,7 @@ import { Stepper } from '../components/Stepper'
 import { coupons } from '../data/coupons'
 import { photo } from '../data/products'
 import { checkCoupon, sortCoupons } from '../lib/coupons'
-import { formatMinutes, formatTime } from '../lib/dates'
+import { dayNote, formatMinutes, formatTime } from '../lib/dates'
 import { formatINR } from '../lib/money'
 import { FREE_DELIVERY_ABOVE } from '../lib/pricing'
 import { useShop } from '../state/ShopContext'
@@ -58,13 +58,14 @@ export function Bag() {
 }
 
 function TripNote() {
-  const { timing, leaveAt } = useTrip()
-  const leaving = formatTime(leaveAt)
+  const { timing, leaveAt, now } = useTrip()
+  const leaving = formatTime(leaveAt) + dayNote(leaveAt, now)
   if (timing.status === 'ready') {
     return (
       <p className="panel trip-note">
         <b>
-          Order by {formatTime(timing.orderBy)} to be ready for {leaving}.
+          Order by {formatTime(timing.orderBy)}
+          {dayNote(timing.orderBy, now)} to be ready for {leaving}.
         </b>{' '}
         {timing.minutesToOrder > 0 ? `You have ${formatMinutes(timing.minutesToOrder)}.` : 'That is right now.'}
       </p>

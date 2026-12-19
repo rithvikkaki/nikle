@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatMinutes } from './dates'
+import { dayNote, formatMinutes } from './dates'
 import { earliestLeave, getTiming, leaveSlots, suggestLeave } from './trip'
 
 const at = (time: string) => new Date(`2026-12-19T${time}:00`)
@@ -47,6 +47,11 @@ describe('leaving times', () => {
     }
     expect(leaveSlots(at('10:00'))).toContainEqual(at('20:30'))
   })
+})
+
+it('says tomorrow only when it is', () => {
+  expect(dayNote(at('20:30'), at('10:00'))).toBe('')
+  expect(dayNote(new Date('2026-12-20T11:30:00'), at('21:05'))).toBe(' tomorrow')
 })
 
 it('writes minutes the way people say them', () => {

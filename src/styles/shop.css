@@ -119,6 +119,14 @@
   font-stretch: 85%;
 }
 
+.timeline-day {
+  display: block;
+}
+
+.timeline:has(.timeline-day) {
+  height: 90px;
+}
+
 .hero-choices {
   display: flex;
   flex-wrap: wrap;

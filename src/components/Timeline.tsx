@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { formatTime } from '../lib/dates'
+import { dayNote, formatTime } from '../lib/dates'
 
 interface Props {
   points: { at: Date; label: string; isDelivery?: boolean }[]
@@ -25,6 +25,7 @@ export function Timeline({ points }: Props) {
             style={{ '--left': `${left}%` } as CSSProperties}
           >
             <b>{formatTime(at)}</b> {label}
+            {isLast && dayNote(at, sorted[0]!.at) && <span className="timeline-day">tomorrow</span>}
           </li>
         )
       })}

@@ -65,6 +65,12 @@ npm test
 
 **What I left out.** There is no login, product page or order tracking. The brief said a polished core beats an unfinished everything.
 
+**What I would improve with more time**
+
+- Real photos. Many products are one sample photo in several colours, and the boys' shirts come from adult shirts. A real shop needs its own.
+- A shorter page on phones. The outfit comes first, so the product list starts about two screens down. There is a link to jump to it, but I would test showing both sooner.
+- More than one opinion. I chose the outfits by hand. I would let shoppers swap a single piece and learn from what they keep.
+
 ## Stack, and why
 
 | | |

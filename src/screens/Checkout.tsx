@@ -4,7 +4,7 @@ import { AddressPicker } from '../components/AddressPicker'
 import { PaymentPicker } from '../components/PaymentPicker'
 import { PriceBreakdown } from '../components/PriceBreakdown'
 import { photo } from '../data/products'
-import { addMinutes, formatTime } from '../lib/dates'
+import { addMinutes, dayNote, formatTime } from '../lib/dates'
 import { formatINR } from '../lib/money'
 import { makeOrderId, snapshotItems } from '../lib/order'
 import { codBlockedReason, describePayment, emptyPayment, isMethod, isPaymentReady, mockCharge, type PaymentForm } from '../lib/payment'
@@ -27,7 +27,7 @@ function startingPayment(payable: number): PaymentForm {
 
 export function Checkout() {
   const { lines, coupon, totals, dispatch } = useShop()
-  const { timing, leaveAt } = useTrip()
+  const { timing, leaveAt, now } = useTrip()
   const book = useAddresses()
   const [addressMode, setAddressMode] = useState<'view' | 'choose' | 'add'>('view')
   const [payment, setPayment] = useState(() => startingPayment(totals.payable))
@@ -113,11 +113,13 @@ export function Checkout() {
                 {slots.map((time) => (
                   <option key={time.toISOString()} value={time.toISOString()}>
                     Later, by {formatTime(time)}
+                    {dayNote(time, now)}
                   </option>
                 ))}
               </select>
             </label>
-            {deliverBy > leaveAt && <p className="field-error">That is after you leave at {formatTime(leaveAt)}.</p>}
+            {deliverBy > leaveAt && <p className="field-error">That is after you leave at {formatTime(leaveAt)}
+                {dayNote(leaveAt, now)}.</p>}
           </section>
           <PaymentPicker form={payment} payable={totals.payable} onChange={changePayment} />
         </fieldset>

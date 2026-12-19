@@ -1,3 +1,18 @@
+/* Arial, squeezed to the width of Anek Latin, so the page doesn't jump when the real font arrives. */
+@font-face {
+  font-family: 'Anek Fallback';
+  src: local('Arial');
+  font-weight: 400;
+  size-adjust: 93%;
+}
+
+@font-face {
+  font-family: 'Anek Fallback';
+  src: local('Arial Bold'), local('Arial');
+  font-weight: 700;
+  size-adjust: 83%;
+}
+
 :root {
   --ink: #1d1020;
   --ink-soft: #5d5263;
@@ -26,7 +41,7 @@ html {
 }
 
 body {
-  font: 400 1rem/1.45 'Anek Latin Variable', system-ui, sans-serif;
+  font: 400 1rem/1.45 'Anek Latin Variable', 'Anek Fallback', system-ui, sans-serif;
   color: var(--ink);
   background: var(--ink);
 }

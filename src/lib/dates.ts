@@ -12,6 +12,9 @@ export const formatTime = (date: Date) =>
     .toLowerCase()
     .replace(/\s/, '\u00a0')
 
+/** " tomorrow" when the time falls on a later day than now, otherwise nothing. */
+export const dayNote = (date: Date, now: Date) => (date > now && date.getDate() !== now.getDate() ? ' tomorrow' : '')
+
 export const formatDateTime = (date: Date) => `${formatDay(date)}, ${formatTime(date)}`
 
 /** "45 minutes", "1 hour", "2 hours 5 minutes" */

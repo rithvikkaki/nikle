@@ -1,5 +1,5 @@
 import { plansFor } from '../data/looks'
-import { formatTime } from '../lib/dates'
+import { dayNote, formatTime } from '../lib/dates'
 import { leaveSlots } from '../lib/trip'
 import { isForKids } from './DepartmentPicker'
 import { useTrip } from '../state/TripContext'
@@ -14,7 +14,6 @@ export function TripSentence() {
     slots.push(leaveAt)
     slots.sort((a, b) => a.getTime() - b.getTime())
   }
-  const dayLabel = (slot: Date) => (slot.getDate() === now.getDate() ? '' : ' tomorrow')
 
   return (
     <h1 className="sentence">
@@ -35,7 +34,7 @@ export function TripSentence() {
           text={formatTime(leaveAt)}
           value={leaveAt.toISOString()}
           onChange={(iso) => update({ leaveAt: iso })}
-          options={slots.map((slot) => [slot.toISOString(), formatTime(slot) + dayLabel(slot)])}
+          options={slots.map((slot) => [slot.toISOString(), formatTime(slot) + dayNote(slot, now)])}
         />
       </span>
     </h1>
