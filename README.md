@@ -17,7 +17,9 @@ You tell it where you are going and when you leave. It puts a complete outfit to
 
 ![Shop](docs/desktop-1-shop.webp)
 ![Product list](docs/desktop-1-shop-list.webp)
-![Kids](docs/desktop-1-shop-kids.webp)
+![Men](docs/desktop-1-shop-men.webp)
+![Girls](docs/desktop-1-shop-kids.webp)
+![Boys](docs/desktop-1-shop-boys.webp)
 ![Bag](docs/desktop-2-bag.webp)
 ![Coupons](docs/desktop-3-coupons.webp)
 ![Checkout](docs/desktop-4-checkout.webp)
@@ -51,7 +53,7 @@ npm test
 **What I chose**
 
 - **Full outfits first, product list below.** The list still has search, categories, sorting and a wishlist for people who know what they want.
-- **A loud shop and a quiet checkout.** Each plan has its own colour, and it carries into the bag. Checkout drops the colour because paying should feel calm.
+- **A loud shop and a quiet checkout.** Men, Women, Girls and Boys each have their own colour family, the plan picks the shade, and it carries into the bag. Checkout drops the colour because paying should feel calm.
 - **One source for prices.** The bag stores only product ids, sizes and quantities. Every total on every screen comes from `getTotals()` in `src/lib/pricing.ts`, so two screens can't disagree.
 - **Coupons wait instead of vanishing.** If the bag drops below the minimum, the coupon shows as on hold with the reason.
 
@@ -105,7 +107,7 @@ I have no data to prove these would work. I would test the outfit button first, 
 ## Credits
 
 - I built this with **Claude Code**, an AI coding tool, for research, code and testing.
-- Product photos are sample images from [DummyJSON](https://dummyjson.com). Most of the kids' range is recoloured from them.
+- Product photos are sample images from [DummyJSON](https://dummyjson.com). I recoloured many of them to fill out the shop, including most of the kids' range.
 - Brands, prices, coupons and the saved address are made up. No payment is real.
 - The typeface is [Anek Latin](https://fonts.google.com/specimen/Anek+Latin) by Ek Type.
 - This is an assignment and not an official Quickeee product.

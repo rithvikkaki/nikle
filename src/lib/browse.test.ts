@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { looks, looksFor, plans, plansFor } from '../data/looks'
+import { colourFor, looks, looksFor, plans, plansFor } from '../data/looks'
 import { categories, findProduct, products } from '../data/products'
 import { browse, type Filters } from './browse'
 
@@ -42,6 +42,10 @@ describe('catalogue', () => {
     for (const look of looks) {
       for (const id of look.productIds) expect(findProduct(id)?.departments).toContain(look.department)
     }
+  })
+  it('gives every department and plan a colour of its own', () => {
+    const all = (['Women', 'Men', 'Girls', 'Boys'] as const).flatMap((d) => plansFor(d).map((plan) => colourFor(d, plan.id)))
+    expect(new Set(all).size).toBe(all.length)
   })
   it('never offers a child a grown-up plan', () => {
     const ids = plansFor('Girls').map((plan) => plan.id)

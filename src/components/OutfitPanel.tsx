@@ -9,6 +9,7 @@ import { useShop } from '../state/ShopContext'
 import { useTrip } from '../state/TripContext'
 import type { Look, Product } from '../types'
 import { AddControl } from './AddControl'
+import { isForKids } from './DepartmentPicker'
 import { Price } from './Price'
 import { SizePicker } from './SizePicker'
 import { useSwapFocus } from './useSwapFocus'
@@ -100,7 +101,7 @@ function OutfitPiece({ product, size }: { product: Product; size: string }) {
 
 /** Says in plain words whether the outfit arrives in time. */
 function Verdict() {
-  const { timing, now, update } = useTrip()
+  const { department, timing, now, update } = useTrip()
   if (timing.status === 'late') {
     const better = earliestLeave(now)
     return (
@@ -123,7 +124,7 @@ function Verdict() {
   const time = formatMinutes(timing.minutesToDress)
   return (
     <div className="verdict">
-      <h2>{timing.status === 'tight' ? `It will be close. You get ${time} to dress up.` : `Order now and you get ${time} to dress up.`}</h2>
+      <h2>{timing.status === 'tight' ? `It will be close. You get ${time} to dress up.` : `Order now and you get ${time} to ${isForKids(department) ? 'catch them and dress them' : 'dress up'}.`}</h2>
     </div>
   )
 }

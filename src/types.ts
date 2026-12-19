@@ -33,7 +33,6 @@ export interface Plan {
   id: PlanId
   /** Finishes the sentence "I'm going to ...", or "We're going to ..." for kids. */
   label: string
-  colour: string
 }
 
 /** A full outfit. The first piece is the main one and is drawn biggest. */

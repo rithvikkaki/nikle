@@ -3,7 +3,7 @@ import type { Department } from '../types'
 
 export const isForKids = (department: Department) => department === 'Girls' || department === 'Boys'
 
-/** Women, Men or Kids. Choosing Kids opens a second choice: Girls or Boys. */
+/** Men, Women or Kids. Choosing Kids opens a second choice: Girls or Boys. */
 export function DepartmentPicker() {
   const { department, update } = useTrip()
   const kids = isForKids(department)
@@ -11,7 +11,7 @@ export function DepartmentPicker() {
     <div className="department-picker">
       <Choice
         legend="Who is it for?"
-        options={['Women', 'Men', 'Kids']}
+        options={['Men', 'Women', 'Kids']}
         value={kids ? 'Kids' : department}
         onChange={(option) => update({ department: option === 'Kids' ? 'Girls' : (option as Department) })}
       />

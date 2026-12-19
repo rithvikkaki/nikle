@@ -9,7 +9,7 @@ export function Layout() {
   const { pathname } = useLocation()
   const navigationType = useNavigationType()
   const { totals } = useShop()
-  const { plan } = useTrip()
+  const { colour } = useTrip()
   const main = useRef<HTMLElement>(null)
   const isFirstScreen = useRef(true)
   const screen = pathname.split('/')[1] || 'shop'
@@ -28,7 +28,7 @@ export function Layout() {
 
   const { itemCount } = totals
   return (
-    <div className="app" data-screen={screen} style={{ '--plan': plan.colour } as CSSProperties}>
+    <div className="app" data-screen={screen} style={{ '--plan': colour } as CSSProperties}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>

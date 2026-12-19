@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { findPlan, plansFor } from '../data/looks'
+import { colourFor, findPlan, plansFor } from '../data/looks'
 import { load, save } from '../lib/storage'
 import { getTiming, suggestLeave, type TripTiming } from '../lib/trip'
 import type { Department, Plan, PlanId } from '../types'
@@ -15,6 +15,8 @@ interface SavedTrip {
 
 interface Trip {
   plan: Plan
+  /** The page colour for this department and plan. */
+  colour: string
   department: Department
   now: Date
   leaveAt: Date
@@ -56,6 +58,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
 
   const value: Trip = {
     plan,
+    colour: colourFor(trip.department, plan.id),
     department: trip.department,
     now,
     leaveAt,
